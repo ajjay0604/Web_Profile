@@ -510,6 +510,49 @@ document.getElementById('contact-form').addEventListener('submit', function(even
         });
 });
 
+// Handle mentoring session requests through the existing EmailJS service.
+document.getElementById('mentoring-form').addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const btn = document.getElementById('mentoring-submit-btn');
+    const status = document.getElementById('mentoring-form-status');
+    const originalText = btn.innerText;
+    const formData = new FormData(this);
+    const mentoringType = formData.get('mentoring_type');
+    const whatsappNumber = formData.get('whatsapp_number');
+    const additionalDetails = formData.get('message');
+
+    btn.innerText = 'Sending...';
+    btn.disabled = true;
+    status.textContent = '';
+
+    const serviceID = 'service_phswhql';
+    const templateID = 'template_4glwudq';
+    const templateParams = {
+        from_name: formData.get('from_name'),
+        from_email: formData.get('from_email'),
+        whatsapp_number: whatsappNumber,
+        mentoring_type: mentoringType,
+        message: additionalDetails
+    };
+
+    emailjs.send(serviceID, templateID, templateParams)
+        .then(() => {
+            this.reset();
+            btn.innerText = 'Request Sent!';
+            status.textContent = 'Thank you. I’ll contact you on WhatsApp after reviewing your request.';
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.disabled = false;
+            }, 2500);
+        }, (err) => {
+            btn.innerText = originalText;
+            btn.disabled = false;
+            status.textContent = 'Your request could not be sent. Please try again.';
+            console.log('FAILED...', err);
+        });
+});
+
 /* ----------------------------------- */
 /* BETTER SCROLLSPY (Intersection Observer) */
 /* ----------------------------------- */
@@ -713,3 +756,24 @@ function initCounters() {
 
 // Initialize when DOM is ready
 document.addEventListener('DOMContentLoaded', initCounters);
+
+// Smooth scroll to mentoring reviews without changing the URL
+document.querySelector('.mentoring-reviews-cta a')?.addEventListener('click', (event) => {
+    event.preventDefault();
+
+    const target = document.getElementById('mentoring-reviews');
+
+    if (target) {
+        const headerOffset = 110;
+
+        const position =
+            target.getBoundingClientRect().top +
+            window.scrollY -
+            headerOffset;
+
+        window.scrollTo({
+            top: Math.max(position, 0),
+            behavior: 'smooth'
+        });
+    }
+});
