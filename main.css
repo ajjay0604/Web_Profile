@@ -32,6 +32,10 @@ body {
   scroll-behavior: smooth;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 img {
   max-width: 100%;
   display: block;
@@ -2122,6 +2126,257 @@ main > section {
   outline: 2px solid var(--primary);
 }
 
+/* Mentoring */
+.mentoring-layout {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: stretch;
+}
+
+.mentoring-intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.mentoring-intro h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 3vw, 2.2rem);
+  line-height: 1.25;
+  margin: 10px 0 16px;
+}
+
+.mentoring-intro > p:not(.eyebrow):not(.mentoring-note) {
+  color: var(--muted);
+  margin: 0;
+}
+
+.mentoring-list {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 24px 0;
+}
+
+.mentoring-list li {
+  position: relative;
+  padding-left: 26px;
+  color: var(--text);
+}
+
+.mentoring-list li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.mentoring-note {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: auto 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.mentoring-form {
+  display: grid;
+  gap: 16px;
+}
+
+.mentoring-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.mentoring-form input,
+.mentoring-form select,
+.mentoring-form textarea {
+  width: 100%;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  padding: 12px;
+  font: inherit;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.mentoring-form select {
+  cursor: pointer;
+}
+
+.mentoring-form textarea {
+  resize: vertical;
+}
+
+.mentoring-form input:focus,
+.mentoring-form select:focus,
+.mentoring-form textarea:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.mentoring-form-status {
+  min-height: 24px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Mentoring reviews */
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.review-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 310px;
+}
+
+.review-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.review-stars {
+  position: relative;
+  display: inline-block;
+  width: fit-content;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  color: rgba(148, 163, 184, 0.35);
+}
+
+.review-stars::after {
+  content: '★★★★★';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--rating);
+  overflow: hidden;
+  color: #fbbf24;
+  white-space: nowrap;
+}
+
+.review-stars span {
+  visibility: hidden;
+}
+
+.review-score {
+  color: #fbbf24;
+  font-size: 1.1rem;
+}
+
+.review-card blockquote {
+  flex: 1;
+  margin: 24px 0;
+  color: var(--text);
+  font-size: clamp(1.05rem, 2vw, 1.2rem);
+  line-height: 1.75;
+}
+
+.review-author {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.review-author strong {
+  font-size: 1rem;
+}
+
+.review-author time {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+
+.mentoring-reviews-cta {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-top: 24px;
+  padding: 16px;
+  border: 1px solid rgba(155, 181, 255, 0.35);
+  border-radius: 12px;
+  background: rgba(155, 181, 255, 0.08);
+}
+
+.reviews-cta-icon {
+  font-size: 20px;
+}
+
+.mentoring-reviews-cta strong {
+  display: block;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.mentoring-reviews-cta p {
+  color: #a8bce0;
+  font-size: 13px;
+  margin: 0 0 10px;
+}
+
+.mentoring-reviews-cta a {
+  color: #9bb5ff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.mentoring-reviews-cta a:hover {
+  text-decoration: underline;
+}
+
+
+/* Mentoring review CTA spacing */
+.mentoring-reviews-cta {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-top: 28px;
+  margin-bottom: 20px;
+  padding: 18px;
+  border: 1px solid rgba(155, 181, 255, 0.35);
+  border-radius: 12px;
+  background: rgba(155, 181, 255, 0.08);
+}
+
+.mentoring-reviews-cta strong {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.mentoring-reviews-cta p {
+  margin: 0 0 12px;
+  line-height: 1.6;
+}
+
+.mentoring-reviews-cta a {
+  display: inline-block;
+  font-weight: 700;
+}
+
+/* WhatsApp note spacing */
+.mentoring-intro .mentoring-note {
+  margin-top: 12px;
+  padding-top: 0;
+  border-top: none;
+  line-height: 1.7;
+}
+
+
 /* Status Badge */
 .contact-status {
   display: inline-flex;
@@ -2360,6 +2615,18 @@ main > section {
   .hero-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
+  }
+
+  .mentoring-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .review-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .review-card {
+    min-height: 0;
   }
 }
 
