@@ -78,6 +78,19 @@ main > section {
   margin: 0;
 }
 
+.section-head .mentoring-booking-count {
+  margin-top: 8px;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.mentoring-booking-count strong {
+  color: var(--primary);
+  font-size: 1.15rem;
+}
+
 /* Navigation */
 .nav-shell {
   position: sticky;
